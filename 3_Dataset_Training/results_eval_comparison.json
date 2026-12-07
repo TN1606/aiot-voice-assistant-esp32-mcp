@@ -1,0 +1,18 @@
+[
+  {
+    "model": "Base Qwen2.5-3B-Instruct (0-shot)",
+    "samples": 100,
+    "tool_acc_pct": 87.0,
+    "param_acc_pct": 59.0,
+    "neg_refusal_acc_pct": 80.0,
+    "avg_latency_ms": 2597.33
+  },
+  {
+    "model": "Fine-tuned QLoRA Qwen2.5-3B (AIoT)",
+    "samples": 100,
+    "tool_acc_pct": 100.0,
+    "param_acc_pct": 99.0,
+    "neg_refusal_acc_pct": 100.0,
+    "avg_latency_ms": 5717.57
+  }
+]

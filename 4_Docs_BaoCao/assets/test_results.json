@@ -1,0 +1,134 @@
+{
+  "generated_at": "2026-11-14T05:12:27+07:00",
+  "node": {
+    "node_id": "esp32-node-02",
+    "online": true,
+    "ip": "192.168.1.18",
+    "rssi": -38,
+    "fw": "1.0.0-week5",
+    "uptime_s": 79
+  },
+  "broker": "broker.hivemq.com:8883",
+  "tls": true,
+  "topics": {
+    "sensors": "hutech/aiot/23drta1/sensors",
+    "control": "hutech/aiot/23drta1/control",
+    "status": "hutech/aiot/23drta1/status",
+    "ack": "hutech/aiot/23drta1/ack"
+  },
+  "telemetry": {
+    "count": 13,
+    "first_ts": "2026-11-14T05:09:30+07:00",
+    "last_ts": "2026-11-14T05:12:23+07:00",
+    "temperature": {
+      "min": 25.4,
+      "avg": 25.6,
+      "max": 26.2,
+      "count": 13
+    },
+    "humidity": {
+      "min": 74.4,
+      "avg": 75.9,
+      "max": 76.9,
+      "count": 13
+    },
+    "light": {
+      "min": 0.0,
+      "avg": 2.7,
+      "max": 24.0,
+      "count": 13
+    },
+    "last": {
+      "temperature": 25.5,
+      "humidity": 76.9,
+      "light": 2.0,
+      "rssi": -42
+    }
+  },
+  "control": {
+    "total": 8,
+    "ok": 8,
+    "rtt_ms": {
+      "min": 415.3,
+      "avg": 428.0,
+      "max": 438.1
+    },
+    "commands": [
+      {
+        "device": "led",
+        "state": "OFF",
+        "request_id": "9be223c89675",
+        "result": "ok",
+        "latency_ms": 431.4,
+        "wall_ms": 433.8
+      },
+      {
+        "device": "led",
+        "state": "ON",
+        "request_id": "fe2a4b7c662f",
+        "result": "ok",
+        "latency_ms": 438.1,
+        "wall_ms": 483.7
+      },
+      {
+        "device": "led",
+        "state": "OFF",
+        "request_id": "574202fe64d0",
+        "result": "ok",
+        "latency_ms": 415.3,
+        "wall_ms": 449.2
+      },
+      {
+        "device": "led",
+        "state": "ON",
+        "request_id": "a65bd597d315",
+        "result": "ok",
+        "latency_ms": 434.6,
+        "wall_ms": 436.4
+      },
+      {
+        "device": "led",
+        "state": "OFF",
+        "request_id": "03fa5949127b",
+        "result": "ok",
+        "latency_ms": 422.6,
+        "wall_ms": 467.7
+      },
+      {
+        "device": "led",
+        "state": "ON",
+        "request_id": "efc3595372ba",
+        "result": "ok",
+        "latency_ms": 429.1,
+        "wall_ms": 452.9
+      },
+      {
+        "device": "relay",
+        "state": "ON",
+        "request_id": "99cf60a8e2d8",
+        "result": "ok",
+        "latency_ms": 417.2,
+        "wall_ms": 523.4
+      },
+      {
+        "device": "relay",
+        "state": "OFF",
+        "request_id": "f5bfd2cc3fb9",
+        "result": "ok",
+        "latency_ms": 436.0,
+        "wall_ms": 447.2
+      }
+    ]
+  },
+  "db_count": 13,
+  "dashboard_last_ack": {
+    "request_id": "f5bfd2cc3fb9",
+    "node_id": "esp32-node-02",
+    "device": "relay",
+    "state": "OFF",
+    "result": "ok",
+    "uptime_ms": 79260,
+    "latency_ms": 436.0,
+    "acked_at": "2026-11-14T05:12:25+07:00"
+  }
+}

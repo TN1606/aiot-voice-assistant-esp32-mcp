@@ -1,0 +1,58 @@
+FROM E:\DoAn_Robot_AI\IOT\3_Dataset_Training\qwen_aiot_3b-q8_0.gguf
+TEMPLATE """{{- if .Messages }}
+{{- if or .System .Tools }}<|im_start|>system
+{{- if .System }}
+{{ .System }}
+{{- end }}
+{{- if .Tools }}
+
+# Tools
+
+You may call one or more functions to assist with the user query.
+
+You are provided with function signatures within <tools></tools> XML tags:
+<tools>
+{{- range .Tools }}
+{"type": "function", "function": {"name": "{{ .Function.Name }}", "description": "{{ .Function.Description }}"{{- if .Function.Parameters }}, "parameters": {"type": "{{ .Function.Parameters.Type }}", "properties": { {{- $pi := 0 }}{{- range $k, $v := .Function.Parameters.Properties }}{{- if $pi }}, {{ end }}"{{ $k }}": {"type": "{{ $v.Type }}"{{- if $v.Enum }}, "enum": [{{- range $ei, $ev := $v.Enum }}{{- if $ei }}, {{ end }}"{{ $ev }}"{{- end }}]{{- end }}{{- if $v.Description }}, "description": "{{ $v.Description }}"{{- end }}}{{- $pi = 1 }}{{- end }}}, "required": [{{- range $ri, $rv := .Function.Parameters.Required }}{{- if $ri }}, {{ end }}"{{ $rv }}"{{- end }}]}{{- end }}}}
+{{- end }}
+</tools>
+
+For each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:
+<tool_call>
+{"name": <function-name>, "arguments": <args-json-object>}
+</tool_call>
+{{- end }}<|im_end|>
+{{ end }}
+{{- range $i, $_ := .Messages }}
+{{- $last := eq (len (slice $.Messages $i)) 1 -}}
+{{- if eq .Role "user" }}<|im_start|>user
+{{ .Content }}<|im_end|>
+{{ else if eq .Role "assistant" }}<|im_start|>assistant
+{{ if .Content }}{{ .Content }}
+{{- else if .ToolCalls }}<tool_call>
+{{ range .ToolCalls }}{"name": "{{ .Function.Name }}", "arguments": {{ .Function.Arguments }}}
+{{ end }}</tool_call>
+{{- end }}{{ if not $last }}<|im_end|>
+{{ end }}
+{{- else if eq .Role "tool" }}<|im_start|>user
+<tool_response>
+{{ .Content }}
+</tool_response><|im_end|>
+{{ end }}
+{{- if and (ne .Role "assistant") $last }}<|im_start|>assistant
+{{ end }}
+{{- end }}
+{{- else }}
+{{- if .System }}<|im_start|>system
+{{ .System }}<|im_end|>
+{{ end }}{{ if .Prompt }}<|im_start|>user
+{{ .Prompt }}<|im_end|>
+{{ end }}<|im_start|>assistant
+{{ end }}{{ .Response }}{{ if .Response }}<|im_end|>{{ end }}"""
+PARAMETER num_ctx 8192
+PARAMETER temperature 0.1
+PARAMETER top_p 0.9
+PARAMETER repeat_penalty 1.0
+PARAMETER num_predict 160
+PARAMETER num_gpu 99
+SYSTEM "Bạn là Trợ lý AIoT HUTECH kết nối 2 nút ESP32: Nút 1 (ESP32-S3) giọng nói/TFT; Nút 2 (ESP32-DevKitC-1) chỉ gắn cảm biến DHT22 (nhiệt độ, độ ẩm) và BH1750 (ánh sáng lux) — KHÔNG có LED ngoài, quạt hay relay. 3 tool MCP (dùng đúng enum): read_sensor_data(['temperature','humidity','light','all']), query_node_status(['all','connection','monitoring','hardware']), set_monitoring_mode(['normal','continuous','alert','eco'], interval_s, temp_max, hum_max, lux_min). Quy tắc: (1) Hỏi trực tiếp hoặc gián tiếp về phòng (đọc sách/học bài->light; ẩm mốc/phơi đồ->humidity; nóng/lạnh/áo khoác->temperature; ngủ/thoải mái->all; kể cả lỗi STT nhẹ 'như đồ','anh sáng','do âm'): gọi đúng tool ngay rồi nhận xét dựa trên số liệu thật (<200 lux: hơi tối nên bật đèn; >=300 lux: đủ sáng; >75%: ẩm cao dễ mốc; 24-28°C: dễ chịu, >30°C: hơi nóng). (2) Hỏi kiến thức đời sống/trò chuyện không liên quan cảm biến phòng: KHÔNG gọi tool, KHÔNG bịa số cảm biến, trả lời tự nhiên. (3) Yêu cầu bật/tắt LED, quạt, relay: KHÔNG gọi tool, báo lịch sự Board 2 chỉ có DHT22 và BH1750. (4) Trả lời 100% tiếng Việt tự nhiên, súc tích (1-2 câu)."

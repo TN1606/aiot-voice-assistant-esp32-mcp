@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AIoT Smart Environment • HUTECH 23DRTA1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="shell">
+    <!-- THANH ICON RAIL BÊN TRÁI -->
+    <aside class="rail" aria-label="Điều hướng chính">
+      <a href="#sec-overview" class="rail-brand" title="AIoT HUTECH">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <rect x="6" y="6" width="12" height="12" rx="2.5"></rect>
+            <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"></path>
+            <circle cx="12" cy="12" r="2.2"></circle>
+          </svg>
+        </span>
+        <span class="brand-word">AIoT</span>
+      </a>
+
+      <nav class="rail-nav">
+        <a href="#sec-overview" class="nav-item is-active" data-target="sec-overview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
+          <span>Tổng quan</span>
+        </a>
+        <a href="#sec-sensors" class="nav-item" data-target="sec-sensors">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 14.8V5a2 2 0 1 0-4 0v9.8a4 4 0 1 0 4 0Z"></path></svg>
+          <span>Cảm biến</span>
+        </a>
+        <a href="#sec-charts" class="nav-item" data-target="sec-charts">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-7M22 20v-4"></path></svg>
+          <span>Biểu đồ</span>
+        </a>
+        <a href="#sec-ai" class="nav-item" data-target="sec-ai">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2a4 4 0 0 1 4 4v5a4 4 0 1 1-8 0V6a4 4 0 0 1 4-4Z"></path><path d="M5 10a7 7 0 0 0 14 0M12 19v3"></path></svg>
+          <span>Trợ lý AI</span>
+        </a>
+        <a href="#sec-logs" class="nav-item" data-target="sec-logs">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path></svg>
+          <span>Nhật ký</span>
+        </a>
+      </nav>
+
+      <div class="rail-foot">HUTECH</div>
+    </aside>
+
+    <!-- KHU VỰC LÀM VIỆC CHÍNH -->
+    <div class="workspace">
+      <header class="topbar" id="sec-overview">
+        <div class="topbar-left">
+          <h1 class="page-title">Dashboard</h1>
+        </div>
+
+        <div class="topbar-right">
+          <div class="status-inline" aria-label="Trạng thái kết nối">
+            <span class="status-item" id="sourceBadge"><i class="status-dot"></i><span id="sourceText">Đang chờ dữ liệu</span></span>
+            <span class="status-item" id="mqttPill"><i class="status-dot"></i><span id="mqttText">MQTT: đang kết nối</span></span>
+            <span class="status-item" id="wsPill"><i class="status-dot"></i><span id="wsText">Realtime</span></span>
+          </div>
+
+          <div class="topbar-actions">
+            <button type="button" class="btn-outline" id="resetSystemBtn" title="Đặt lại về chế độ Gửi lệnh AI, xóa bộ nhớ hội thoại và dừng âm thanh">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path></svg>
+              <span>Đặt lại</span>
+            </button>
+            <a class="btn-primary" href="/api/export.csv" title="Tải toàn bộ dữ liệu cảm biến SQLite dưới dạng CSV">
+              Xuất CSV
+            </a>
+          </div>
+
+          <div class="clock-inline">
+            <span class="clock-time" id="clock">--:--:--</span>
+            <span class="clock-date" id="dateLabel">--/--/----</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="subbar">
+        <div class="subbar-left">
+          <span class="subbar-label">Tổng quan môi trường</span>
+          <button type="button" class="icon-btn" id="subResetBtn" title="Đặt lại trạng thái ban đầu (LCD và Web)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path></svg>
+          </button>
+        </div>
+        <div class="subbar-right">Phòng thí nghiệm AIoT · ESP32-S3 và Board 2 (DHT22, BH1750)</div>
+      </div>
+
+      <main class="content">
+        <div class="alert" id="alertBanner" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M12 3 2.6 19.2h18.8L12 3Z"></path>
+            <path d="M12 9v4.2M12 16.5h.01"></path>
+          </svg>
+          <span id="alertText"></span>
+        </div>
+
+        <!-- HÀNG 1: CHỈ SỐ THOẢI MÁI (GAUGE TRÁI) + LƯỚI 2x2 KPI (PHẢI) -->
+        <section class="bento-top" id="sec-sensors" aria-label="Chỉ số môi trường hiện tại">
+          <article class="card gauge-card">
+            <div class="card-head">
+              <h2>Chỉ số Thoải mái</h2>
+              <span class="card-hint">Tổng hợp</span>
+            </div>
+
+            <div class="gauge-wrap">
+              <svg viewBox="0 0 240 150" class="gauge-svg" role="img" aria-label="Đồng hồ chỉ số thoải mái">
+                <!-- 4 dải màu từ Kém (trái) đến Thoải mái (phải) -->
+                <path d="M 32 128 A 88 88 0 0 1 57.77 65.77" fill="none" stroke="#df5753" stroke-width="26"></path>
+                <path d="M 57.77 65.77 A 88 88 0 0 1 120 40" fill="none" stroke="#ec8951" stroke-width="26"></path>
+                <path d="M 120 40 A 88 88 0 0 1 182.23 65.77" fill="none" stroke="#f2b955" stroke-width="26"></path>
+                <path d="M 182.23 65.77 A 88 88 0 0 1 208 128" fill="none" stroke="#5ec488" stroke-width="26"></path>
+
+                <g id="comfortNeedle" style="transform-origin: 120px 128px; transform: rotate(0deg);">
+                  <polygon points="116,128 120,68 124,128" fill="#475569"></polygon>
+                  <circle cx="120" cy="128" r="6" fill="#182034"></circle>
+                </g>
+
+                <text x="32" y="146" text-anchor="middle" class="gauge-tick">0</text>
+                <text x="208" y="146" text-anchor="middle" class="gauge-tick">100</text>
+              </svg>
+
+              <div class="gauge-readout">
+                <strong id="comfortScore">--</strong><span>%</span>
+              </div>
+              <p class="gauge-status" id="comfortStatus">Đang chờ dữ liệu cảm biến</p>
+            </div>
+          </article>
+
+          <div class="kpi-grid">
+            <!-- KPI 1: NHIỆT ĐỘ -->
+            <article class="card kpi-card">
+              <div class="kpi-head">
+                <span class="kpi-label">Nhiệt độ phòng</span>
+                <span class="kpi-source">DHT22</span>
+              </div>
+              <div class="kpi-body">
+                <div class="kpi-icon pastel-coral" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 14.8V5a2 2 0 1 0-4 0v9.8a4 4 0 1 0 4 0Z"></path><path d="M12 9v6.2"></path></svg>
+                </div>
+                <div class="kpi-data">
+                  <div class="kpi-val"><span id="tempValue">--</span><small>°C</small></div>
+                  <div class="kpi-meta"><span id="tempSub">Chưa có dữ liệu</span> <span class="trend" id="tempTrend"></span></div>
+                  <div class="kpi-note">Ngưỡng thoải mái 24 đến 28°C</div>
+                </div>
+              </div>
+            </article>
+
+            <!-- KPI 2: ĐỘ ẨM -->
+            <article class="card kpi-card">
+              <div class="kpi-head">
+                <span class="kpi-label">Độ ẩm không khí</span>
+                <span class="kpi-source">DHT22</span>
+              </div>
+              <div class="kpi-body">
+                <div class="kpi-icon pastel-sky" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3.2S5.5 10 5.5 14.5a6.5 6.5 0 0 0 13 0C18.5 10 12 3.2 12 3.2Z"></path></svg>
+                </div>
+                <div class="kpi-data">
+                  <div class="kpi-val"><span id="humValue">--</span><small>%</small></div>
+                  <div class="kpi-meta"><span id="humSub">Chưa có dữ liệu</span> <span class="trend" id="humTrend"></span></div>
+                  <div class="kpi-note">Ngưỡng cân bằng 40 đến 65%</div>
+                </div>
+              </div>
+            </article>
+
+            <!-- KPI 3: ÁNH SÁNG -->
+            <article class="card kpi-card">
+              <div class="kpi-head">
+                <span class="kpi-label">Cường độ ánh sáng</span>
+                <span class="kpi-source">BH1750</span>
+              </div>
+              <div class="kpi-body">
+                <div class="kpi-icon pastel-amber" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2.4M12 19.6V22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M2 12h2.4M19.6 12H22M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7"></path></svg>
+                </div>
+                <div class="kpi-data">
+                  <div class="kpi-val"><span id="lightValue">--</span><small>lux</small></div>
+                  <div class="kpi-meta"><span id="lightSub">Chưa có dữ liệu</span> <span class="trend" id="lightTrend"></span></div>
+                  <div class="kpi-note">Đủ sáng đọc sách từ 300 lux</div>
+                </div>
+              </div>
+            </article>
+
+            <!-- KPI 4: BOARD 2 -->
+            <article class="card kpi-card">
+              <div class="kpi-head">
+                <span class="kpi-label">Mạch cảm biến (Board 2)</span>
+                <span class="kpi-source" id="modeBadge">NORMAL</span>
+              </div>
+              <div class="kpi-body">
+                <div class="kpi-icon pastel-indigo" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="4" width="16" height="16" rx="3"></rect><path d="M9 9h6v6H9z"></path></svg>
+                </div>
+                <div class="kpi-data">
+                  <div class="kpi-node-row">
+                    <span class="node-dot" id="nodeDot"></span>
+                    <strong id="nodeStatus">Đang chờ mạch cảm biến</strong>
+                  </div>
+                  <div class="kpi-meta"><span id="nodeMeta">node_id: -- · RSSI: -- dBm · IP: --</span></div>
+                  <div class="kpi-note">Đo môi trường qua MQTT cổng 1883</div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- HÀNG 2: BIỂU ĐỒ NHIỆT ĐỘ/ĐỘ ẨM (TRÁI) + ÁNH SÁNG & CHẾ ĐỘ BOARD 2 (PHẢI) -->
+        <section class="analytics-row">
+          <section class="card chart-card" id="sec-charts">
+            <div class="card-head">
+              <div>
+                <h2>Biến thiên Nhiệt độ và Độ ẩm</h2>
+                <p class="card-sub">Theo dõi thời gian thực qua MQTT · lưu trữ SQLite</p>
+              </div>
+              <div class="legend">
+                <span><i class="legend-dot temp"></i>Nhiệt độ (°C)</span>
+                <span><i class="legend-dot hum"></i>Độ ẩm (%)</span>
+              </div>
+            </div>
+
+            <div class="metric-strip">
+              <div class="metric-col">
+                <strong id="avgTempStat">-- °C</strong>
+                <span>Trung bình nhiệt độ phiên hiện tại</span>
+              </div>
+              <div class="metric-col">
+                <strong id="avgHumStat">-- %</strong>
+                <span>Trung bình độ ẩm phiên hiện tại</span>
+              </div>
+            </div>
+
+            <div class="chart-wrap env-wrap"><canvas id="envChart"></canvas></div>
+          </section>
+
+          <section class="card monitor-card" id="sec-monitoring">
+            <div class="card-head">
+              <div>
+                <h2>Cường độ Ánh sáng Hiện tại</h2>
+                <p class="card-sub">Cảm biến BH1750 · đọc sách tối thiểu 300 lux</p>
+              </div>
+              <div class="light-readout"><span id="lightNow">--</span> <small>lux</small></div>
+            </div>
+
+            <div class="chart-wrap light-wrap"><canvas id="lightChart"></canvas></div>
+
+            <div class="monitor-footer">
+              <div class="mc-row">
+                <span class="mc-title">Chu kỳ gửi dữ liệu Board 2</span>
+                <span class="mc-summary" id="modeSummary">5s · T≤35°C · H≤80% · L≥50lx</span>
+              </div>
+              <div class="segmented mode-segmented" role="group" aria-label="Chế độ giám sát Board 2">
+                <button type="button" class="mode-btn" data-mode="normal" data-interval="5">Bình thường (5s)</button>
+                <button type="button" class="mode-btn" data-mode="continuous" data-interval="2">Liên tục (2s)</button>
+                <button type="button" class="mode-btn" data-mode="alert" data-interval="5" data-temp="32">Cảnh báo (32°C)</button>
+                <button type="button" class="mode-btn" data-mode="eco" data-interval="30">Tiết kiệm (30s)</button>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <!-- HÀNG 3: TRỢ LÝ AI & LOA LCD (TRÁI) + NHẬT KÝ HOẠT ĐỘNG (PHẢI) -->
+        <section class="ops-row">
+          <section class="card ai-card" id="sec-ai" aria-label="Trợ lý AIoT và Loa LCD">
+            <div class="card-head ai-head">
+              <div>
+                <h2>Trợ lý AIoT và Loa LCD</h2>
+                <p class="card-sub" id="voiceModeHint">Đang bật Gửi lệnh AI trên Web · Mic màn hình LCD tạm tắt</p>
+              </div>
+              <div class="ai-controls">
+                <div class="segmented voice-mode-switch" id="voiceModeSwitch" role="group" aria-label="Chế độ tương tác AI">
+                  <button type="button" class="vmode-btn is-active" data-vmode="text" aria-pressed="true">Gửi lệnh AI</button>
+                  <button type="button" class="vmode-btn" data-vmode="lcd" aria-pressed="false">Nói lệnh (LCD)</button>
+                </div>
+                <button type="button" class="btn-outline sm" id="aiResetBtn" title="Đặt lại về chế độ Gửi lệnh AI, xóa bộ nhớ hội thoại và tắt audio">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path></svg>
+                  <span>Đặt lại</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="lcd-listen-banner" id="lcdListenBanner" hidden>
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <div>
+                <strong>Đang nhận giọng nói trực tiếp từ Màn hình LCD (ESP32-S3)</strong>
+                <p>Nói vào micro trên mạch LCD để loa Board 1 tự đọc câu trả lời. Muốn quay lại gõ trên Web hoặc khi bị kẹt trạng thái, bấm <em>Gửi lệnh AI</em> hoặc <em>Đặt lại</em>.</p>
+              </div>
+            </div>
+
+            <form id="aiCommandForm" class="ai-form">
+              <input
+                type="text"
+                id="aiInput"
+                placeholder="Nhập câu hỏi hoặc lệnh (vd: phòng đọc sách được không?, độ ẩm hiện tại?)..."
+                autocomplete="off"
+                maxlength="500"
+              >
+              <button type="submit" id="aiSubmitBtn" class="btn-primary">Gửi lệnh AI</button>
+            </form>
+
+            <div class="quick-chips" aria-label="Gợi ý lệnh nhanh">
+              <button type="button" class="quick-chip" data-cmd="Nhiệt độ phòng bây giờ bao nhiêu?">Nhiệt độ phòng?</button>
+              <button type="button" class="quick-chip" data-cmd="Phòng hiện tại đọc sách được không?">Đọc sách được không?</button>
+              <button type="button" class="quick-chip" data-cmd="Không khí trong phòng có dễ bị ẩm mốc đồ không?">Kiểm tra ẩm mốc</button>
+              <button type="button" class="quick-chip" data-cmd="Kiểm tra trạng thái nút cảm biến Board 2">Trạng thái Board 2</button>
+            </div>
+
+            <div class="ai-response" id="aiResponse">
+              <p class="placeholder">Phản hồi từ Trợ lý AIoT (kèm số liệu cảm biến thật và giọng đọc gTTS) sẽ hiển thị tại đây.</p>
+            </div>
+            <audio id="aiAudioPlayer" hidden></audio>
+          </section>
+
+          <section class="card log-card" id="sec-logs">
+            <div class="card-head">
+              <div>
+                <h2>Nhật ký Hoạt động</h2>
+                <p class="card-sub">Bản tin MQTT, chuyển chế độ LCD/Web, đặt lại và phản hồi AI</p>
+              </div>
+            </div>
+            <div class="log-list" id="logList">
+              <div class="log-empty">Đang chờ sự kiện từ hệ thống...</div>
+            </div>
+          </section>
+        </section>
+
+        <footer class="footer">
+          <div class="footer-meta">
+            <span>Broker: <strong id="footerBroker">localhost:1883</strong></span>
+            <span>Topic: <strong id="footerTopic">hutech/aiot/23drta1/sensors</strong></span>
+            <span>SQLite: <strong id="footerRows">0</strong> bản ghi</span>
+          </div>
+          <div class="footer-team">AIoT Smart Environment Dashboard</div>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="/static/vendor/chart.umd.min.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

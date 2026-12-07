@@ -1,0 +1,57 @@
+# Python & virtual environments
+.venv/
+venv/
+**/__pycache__/
+*.py[cod]
+*.egg-info/
+
+# PlatformIO / IDE
+.pio/
+**/.pio/
+.vscode/
+**/.vscode/
+
+# Large AI models, weights, training artifacts & logs
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.onnx
+3_Dataset_Training/qwen_aiot_lora_v2/
+3_Dataset_Training/logs_tensorboard/
+3_Dataset_Training/data/dataset_iot_overnight.jsonl
+*.log
+
+# Runtime media, databases & local infra state
+*.mp4
+*.wav
+*.mp3
+*.db
+*.sqlite
+*.sqlite3
+2_Voice_Pipeline/temp_audio/
+2_Voice_Pipeline/voices/
+7_Infra_Server/mosquitto/data/
+7_Infra_Server/mosquitto/logs/
+
+# Internal / local-only docs & OS junk
+4_Docs_BaoCao/Phieu_Giao_De_Tai/
+4_Docs_BaoCao/daily_logs/
+4_Docs_BaoCao/BaoCao_Tuan/
+4_Docs_BaoCao/Tuan*_BaoCao_*
+4_Docs_BaoCao/build_tuan*.py
+4_Docs_BaoCao/BANG_DAP_UNG_YEU_CAU_DE_TAI.md
+4_Docs_BaoCao/BAO_CAO_CHUONG_AI_MCP.md
+4_Docs_BaoCao/HUONG_DAN_BAN_GIAO_NHOM.md
+4_Docs_BaoCao/HOAN_TAT_TUAN5.md
+4_Docs_BaoCao/auto_flash_board2.py
+4_Docs_BaoCao/capture_final.py
+4_Docs_BaoCao/collect_results.py
+4_Docs_BaoCao/export_daily_logs.py
+4_Docs_BaoCao/finish_after_flash.py
+AGENTS.md
+opencode.jsonc
+desktop.ini
+Thumbs.db
+.env

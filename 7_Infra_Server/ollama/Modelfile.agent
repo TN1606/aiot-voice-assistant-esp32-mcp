@@ -1,0 +1,10 @@
+FROM qwen3.5:9b
+
+# Tối ưu cho Local Coding Agent (OpenCode) trên RTX 5080 16GB VRAM
+# Giới hạn num_predict=4096 để tránh model suy nghĩ/lặp vô tận làm nghẽn slot
+PARAMETER num_ctx 49152
+PARAMETER num_predict 4096
+PARAMETER temperature 0.2
+PARAMETER top_p 0.9
+PARAMETER repeat_penalty 1.1
+PARAMETER num_gpu 99
